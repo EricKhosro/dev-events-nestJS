@@ -1,0 +1,32 @@
+model Event {
+  id          String    @id @default(cuid())
+  title       String    @db.VarChar(100)
+  slug        String    @unique
+  description String    @db.VarChar(1000)
+  overview    String    @db.VarChar(500)
+  image       String
+  venue       String
+  location    String
+  date        String    @db.VarChar(10)
+  time        String    @db.VarChar(5)
+  mode        EventMode
+  audience    String
+  agenda      String[]
+  organizer   String
+  tags        String[]
+  createdBy   String
+  approved    Boolean   @default(false)
+  deleted     Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([createdBy])
+  @@index([approved])
+  @@index([deleted])
+}
+
+enum EventMode {
+  Online
+  Offline
+  Hybrid
+}
